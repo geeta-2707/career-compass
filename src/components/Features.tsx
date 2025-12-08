@@ -21,7 +21,7 @@ const features = [
   {
     icon: Users,
     title: "Peer Community",
-    description: "Join a community of 10,000+ driven students supporting each other's growth."
+    description: "Join a community of driven students supporting each other's growth."
   },
   {
     icon: BarChart3,

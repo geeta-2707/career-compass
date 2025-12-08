@@ -40,7 +40,7 @@ const problems = [
     description: "Students graduate with marks and certificates but no real work exposure — dangerous in today's market.",
     solution: "Guaranteed Internships",
     solutionDesc: "Get matched with partner companies for hands-on experience that makes your resume stand out.",
-    features: ["500+ Partners", "Paid Internships", "Industry Exposure"]
+    features: ["Industry Partners", "Paid Internships", "Real Exposure"]
   },
   {
     icon: MessageCircle,
