@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { label: "Problems", href: "#problems" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "Success Stories", href: "#testimonials" },
+  { label: "Discover", href: "/career-discovery" },
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Skills", href: "/skill-bridge" },
+  { label: "Internships", href: "/internships" },
+  { label: "Soft Skills", href: "/soft-skills" },
+  { label: "Dashboard", href: "/dashboard" },
 ];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,42 +38,45 @@ const Navbar = () => {
       <div className="container px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
               <span className="font-display font-bold text-primary-foreground text-lg">CP</span>
             </div>
             <span className="font-display font-bold text-xl text-foreground">
               CareerPath
             </span>
-          </a>
+          </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
-              <a 
+              <Link 
                 key={link.label}
-                href={link.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                to={link.href}
+                className={`text-sm font-medium transition-colors ${
+                  location.pathname === link.href 
+                    ? 'text-primary' 
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="sm">
-              Log In
-            </Button>
-            <Button variant="default" size="sm">
-              Get Started
-              <ChevronRight className="w-4 h-4" />
-            </Button>
+            <Link to="/career-discovery">
+              <Button variant="default" size="sm">
+                Get Started
+                <ChevronRight className="w-4 h-4" />
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
           <button 
-            className="md:hidden p-2 text-foreground"
+            className="lg:hidden p-2 text-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -78,22 +85,28 @@ const Navbar = () => {
 
         {/* Mobile menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border p-4">
-            <div className="flex flex-col gap-4">
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-background border-b border-border p-4">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
-                <a 
+                <Link 
                   key={link.label}
-                  href={link.href}
-                  className="text-foreground font-medium py-2"
+                  to={link.href}
+                  className={`py-3 px-4 rounded-lg font-medium transition-colors ${
+                    location.pathname === link.href 
+                      ? 'bg-primary/10 text-primary' 
+                      : 'text-foreground hover:bg-secondary'
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
-              <hr className="border-border" />
-              <Button variant="default" className="w-full">
-                Get Started
-              </Button>
+              <hr className="border-border my-2" />
+              <Link to="/career-discovery" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button variant="default" className="w-full">
+                  Get Started
+                </Button>
+              </Link>
             </div>
           </div>
         )}

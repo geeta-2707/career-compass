@@ -1,5 +1,6 @@
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -20,18 +21,9 @@ const Hero = () => {
 
       <div className="container relative z-10 px-4 py-20 md:py-32">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-border/50 mb-8 animate-fade-up">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-muted-foreground">
-              Empowering 10,000+ Students Across India
-            </span>
-          </div>
-
           {/* Main headline */}
           <h1 
             className="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 animate-fade-up"
-            style={{ animationDelay: '0.1s' }}
           >
             From{" "}
             <span className="text-gradient">Confusion</span>
@@ -40,48 +32,42 @@ const Hero = () => {
             <span className="text-gradient">Clarity</span>
           </h1>
 
-          {/* Subheadline */}
-          <p 
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-up"
+          {/* Pain points */}
+          <div 
+            className="flex flex-col items-center gap-3 mb-10 animate-fade-up"
+            style={{ animationDelay: '0.1s' }}
+          >
+            <p className="text-lg md:text-xl text-muted-foreground">
+              Not sure what to choose?
+            </p>
+            <p className="text-lg md:text-xl text-muted-foreground">
+              Worried about placements?
+            </p>
+            <p className="text-lg md:text-xl text-muted-foreground">
+              Don&apos;t know what skills matter?
+            </p>
+          </div>
+
+          {/* CTA button */}
+          <div 
+            className="animate-fade-up"
             style={{ animationDelay: '0.2s' }}
           >
-            Stop following the crowd. Start building a career with purpose. 
-            We bridge the gap between what you learn and what the industry needs.
-          </p>
+            <Link to="/career-discovery">
+              <Button variant="glow" size="xl">
+                Start My Career Journey
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
 
-          {/* CTA buttons */}
-          <div 
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
+          {/* Tagline */}
+          <p 
+            className="text-muted-foreground mt-8 text-sm animate-fade-up"
             style={{ animationDelay: '0.3s' }}
           >
-            <Button variant="hero" size="xl">
-              Start Your Journey
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button variant="heroOutline" size="xl">
-              Explore Programs
-            </Button>
-          </div>
-
-          {/* Stats */}
-          <div 
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-border/30 animate-fade-up"
-            style={{ animationDelay: '0.4s' }}
-          >
-            {[
-              { value: "10K+", label: "Students Guided" },
-              { value: "95%", label: "Placement Rate" },
-              { value: "500+", label: "Partner Companies" },
-              { value: "50+", label: "Industry Mentors" },
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl md:text-4xl font-display font-bold text-gradient mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+            Your career starts here — let us guide you.
+          </p>
         </div>
       </div>
 

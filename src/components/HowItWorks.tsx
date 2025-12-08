@@ -26,7 +26,7 @@ const steps = [
     icon: Trophy,
     step: "04",
     title: "Land Your Dream Job",
-    description: "Get placement support with mock interviews, resume reviews, and direct connections to 500+ hiring partners.",
+    description: "Get placement support with mock interviews, resume reviews, and direct connections to hiring partners.",
     color: "accent"
   }
 ];

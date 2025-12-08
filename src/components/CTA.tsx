@@ -27,8 +27,8 @@ const CTA = () => {
 
           {/* Description */}
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-            Join thousands of students who have already taken the first step towards their dream career. 
-            Start your journey today — it's free to begin.
+            Take the first step towards your dream career. 
+            Start your journey today — it&apos;s free to begin.
           </p>
 
           {/* CTAs */}
