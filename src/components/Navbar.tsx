@@ -39,11 +39,11 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-              <span className="font-display font-bold text-primary-foreground text-lg">CP</span>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+              <span className="font-display font-bold text-primary-foreground text-lg">DF</span>
             </div>
-            <span className="font-display font-bold text-xl text-foreground">
-              CareerPath
+            <span className="font-display font-bold text-xl text-foreground tracking-wide">
+              DREAMFORGE
             </span>
           </Link>
 
