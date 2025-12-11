@@ -1,6 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import CareerAssessment from "./CareerAssessment";
 
 const Hero = () => {
   return (
@@ -48,15 +49,23 @@ const Hero = () => {
             </p>
           </div>
 
-          {/* CTA button */}
+          {/* CTA buttons */}
           <div 
-            className="animate-fade-up"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
             style={{ animationDelay: '0.2s' }}
           >
+            <CareerAssessment 
+              trigger={
+                <Button variant="glow" size="xl" className="gap-2">
+                  <Sparkles className="w-5 h-5" />
+                  Discover My Career Path
+                </Button>
+              }
+            />
             <Link to="/career-discovery">
-              <Button variant="glow" size="xl">
-                Start My Career Journey
-                <ArrowRight className="w-5 h-5" />
+              <Button variant="outline" size="lg" className="gap-2 border-primary/30 hover:bg-primary/10">
+                Explore All Careers
+                <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
           </div>
