@@ -1,11 +1,13 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Code, Settings, Palette, Briefcase, FlaskConical, Lightbulb, ChevronRight } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, Code, Settings, Palette, Briefcase, FlaskConical, Lightbulb, ChevronRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import dreamforgeLogo from "@/assets/dreamforge-logo.png";
 
-const domains = [
+const allDomains = [
   {
+    id: "software",
     icon: Code,
     title: "Software Development",
     description: "Build applications, websites, and software systems",
@@ -14,6 +16,7 @@ const domains = [
     roles: ["Software Engineer", "Full Stack Developer", "Mobile App Developer", "DevOps Engineer"]
   },
   {
+    id: "core",
     icon: Settings,
     title: "Core Engineering",
     description: "Work with hardware, manufacturing, and infrastructure",
@@ -22,6 +25,7 @@ const domains = [
     roles: ["Mechanical Engineer", "Civil Engineer", "Electrical Engineer", "Production Manager"]
   },
   {
+    id: "design",
     icon: Palette,
     title: "Design & Creative",
     description: "Create visual experiences and user interfaces",
@@ -30,6 +34,7 @@ const domains = [
     roles: ["UI/UX Designer", "Graphic Designer", "Product Designer", "Design Lead"]
   },
   {
+    id: "management",
     icon: Briefcase,
     title: "Management & Business",
     description: "Lead teams, strategize, and drive business growth",
@@ -38,6 +43,7 @@ const domains = [
     roles: ["Product Manager", "Business Analyst", "Consultant", "Operations Manager"]
   },
   {
+    id: "research",
     icon: FlaskConical,
     title: "Research & Academia",
     description: "Push the boundaries of knowledge through research",
@@ -46,6 +52,7 @@ const domains = [
     roles: ["Research Scientist", "Professor", "Data Researcher", "R&D Engineer"]
   },
   {
+    id: "entrepreneurship",
     icon: Lightbulb,
     title: "Entrepreneurship",
     description: "Build your own venture and solve real-world problems",
@@ -56,6 +63,17 @@ const domains = [
 ];
 
 const CareerDiscovery = () => {
+  const [searchParams] = useSearchParams();
+  const matchedParam = searchParams.get('matched');
+  const matchedDomains = matchedParam ? matchedParam.split(',') : null;
+  
+  // Filter domains if we have matched careers from quiz
+  const domains = matchedDomains 
+    ? allDomains.filter(d => matchedDomains.includes(d.id))
+    : allDomains;
+
+  const isPersonalized = matchedDomains && matchedDomains.length > 0;
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -68,15 +86,36 @@ const CareerDiscovery = () => {
           
           <div className="container px-4 relative z-10">
             <div className="max-w-3xl mx-auto text-center">
-              <span className="text-primary text-sm font-medium uppercase tracking-wider mb-4 block">
-                Screen 2: Career Discovery
-              </span>
+              {/* DreamForge branding */}
+              <div className="flex items-center justify-center gap-2 mb-6">
+                <img src={dreamforgeLogo} alt="DreamForge" className="h-8 w-auto" />
+              </div>
+              
+              {isPersonalized && (
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary mb-6">
+                  <Sparkles className="w-4 h-4" />
+                  <span className="text-sm font-medium">Personalized for You</span>
+                </div>
+              )}
+              
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                Explore Your{" "}
-                <span className="text-gradient">Perfect Domain</span>
+                {isPersonalized ? (
+                  <>
+                    Your{" "}
+                    <span className="text-gradient">Matched Careers</span>
+                  </>
+                ) : (
+                  <>
+                    Explore Your{" "}
+                    <span className="text-gradient">Perfect Domain</span>
+                  </>
+                )}
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                Stop blindly following friends or trends. Explore every career path with complete clarity — skills needed, tools used, and real job roles.
+                {isPersonalized 
+                  ? `Based on your quiz answers, we've identified ${domains.length} career path${domains.length > 1 ? 's' : ''} that match your personality and interests.`
+                  : "Stop blindly following friends or trends. Explore every career path with complete clarity — skills needed, tools used, and real job roles."
+                }
               </p>
             </div>
           </div>
@@ -85,7 +124,7 @@ const CareerDiscovery = () => {
         {/* Domain Cards */}
         <section className="py-16 md:py-24">
           <div className="container px-4">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div className={`grid gap-8 max-w-7xl mx-auto ${domains.length === 1 ? 'md:grid-cols-1 max-w-2xl' : domains.length === 2 ? 'md:grid-cols-2 max-w-4xl' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
               {domains.map((domain, index) => {
                 const Icon = domain.icon;
                 return (
@@ -151,7 +190,7 @@ const CareerDiscovery = () => {
 
             {/* CTA */}
             <div className="text-center mt-16">
-              <Link to="/roadmap">
+              <Link to={`/roadmap${matchedParam ? `?career=${matchedDomains?.[0]}` : ''}`}>
                 <Button variant="hero" size="xl">
                   Get Your Personalized Roadmap
                   <ArrowRight className="w-5 h-5" />

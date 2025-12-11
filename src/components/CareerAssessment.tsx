@@ -150,7 +150,9 @@ const CareerAssessment = ({ trigger }: CareerAssessmentProps) => {
 
   const handleExplore = () => {
     setIsOpen(false);
-    navigate("/career-discovery");
+    const results = calculateResults();
+    const matchedDomains = results.map(r => r.domain).join(',');
+    navigate(`/career-discovery?matched=${matchedDomains}`);
   };
 
   const progress = ((currentQuestion + 1) / questions.length) * 100;
