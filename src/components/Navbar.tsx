@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import dreamforgeLogo from "@/assets/dreamforge-logo.png";
 
 const navLinks = [
   { label: "Discover", href: "/career-discovery" },
@@ -38,13 +39,12 @@ const Navbar = () => {
       <div className="container px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <span className="font-display font-bold text-primary-foreground text-lg">DF</span>
-            </div>
-            <span className="font-display font-bold text-xl text-foreground tracking-wide">
-              DREAMFORGE
-            </span>
+          <Link to="/" className="flex items-center">
+            <img 
+              src={dreamforgeLogo} 
+              alt="DreamForge Logo" 
+              className="h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop nav */}
