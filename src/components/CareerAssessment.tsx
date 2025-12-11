@@ -124,22 +124,22 @@ const CareerAssessment = ({ trigger }: CareerAssessmentProps) => {
     }
   };
 
-  const calculateResult = () => {
+  const calculateResults = () => {
     const counts: Record<string, number> = {};
     answers.forEach(domain => {
       counts[domain] = (counts[domain] || 0) + 1;
     });
     
-    let maxDomain = "software";
-    let maxCount = 0;
-    Object.entries(counts).forEach(([domain, count]) => {
-      if (count > maxCount) {
-        maxCount = count;
-        maxDomain = domain;
-      }
-    });
+    // Sort by count and get top matches (only domains they actually chose)
+    const sorted = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([domain, count]) => ({
+        ...domainResults[domain as keyof typeof domainResults],
+        domain,
+        percentage: Math.round((count / answers.length) * 100)
+      }));
     
-    return domainResults[maxDomain as keyof typeof domainResults];
+    return sorted;
   };
 
   const resetQuiz = () => {
@@ -232,42 +232,67 @@ const CareerAssessment = ({ trigger }: CareerAssessmentProps) => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, type: "spring" }}
-                  className="text-center"
                 >
-                  {/* Result */}
+                  {/* Results */}
                   {(() => {
-                    const result = calculateResult();
-                    const IconComponent = result.icon;
+                    const results = calculateResults();
+                    const topResult = results[0];
+                    const TopIcon = topResult.icon;
                     return (
                       <>
-                        <motion.div
-                          className={`w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${result.color} flex items-center justify-center`}
-                          initial={{ rotate: -180, scale: 0 }}
-                          animate={{ rotate: 0, scale: 1 }}
-                          transition={{ duration: 0.5, delay: 0.2 }}
-                        >
-                          <IconComponent className="w-10 h-10 text-white" />
-                        </motion.div>
-                        
-                        <motion.div
-                          initial={{ opacity: 0, y: 20 }}
+                        <div className="text-center mb-6">
+                          <motion.div
+                            className={`w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br ${topResult.color} flex items-center justify-center`}
+                            initial={{ rotate: -180, scale: 0 }}
+                            animate={{ rotate: 0, scale: 1 }}
+                            transition={{ duration: 0.5, delay: 0.2 }}
+                          >
+                            <TopIcon className="w-8 h-8 text-white" />
+                          </motion.div>
+                          <p className="text-xs text-muted-foreground mb-1">Your top match</p>
+                          <h3 className="text-xl font-display font-bold text-foreground">
+                            {topResult.title}
+                          </h3>
+                          <span className="text-primary font-semibold">{topResult.percentage}% match</span>
+                        </div>
+
+                        {/* All matched careers */}
+                        <motion.div 
+                          className="space-y-2 mb-6"
+                          initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.4 }}
                         >
-                          <p className="text-sm text-muted-foreground mb-2">Your ideal career path is</p>
-                          <h3 className="text-2xl font-display font-bold text-foreground mb-3">
-                            {result.title}
-                          </h3>
-                          <p className="text-muted-foreground mb-6">
-                            {result.description}
-                          </p>
+                          <p className="text-xs text-muted-foreground text-center mb-3">Your career matches</p>
+                          {results.map((result, index) => {
+                            const ResultIcon = result.icon;
+                            return (
+                              <motion.div
+                                key={result.domain}
+                                className="flex items-center gap-3 p-3 rounded-lg bg-card/50 border border-border/30"
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.5 + index * 0.1 }}
+                              >
+                                <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${result.color} flex items-center justify-center shrink-0`}>
+                                  <ResultIcon className="w-4 h-4 text-white" />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <p className="text-sm font-medium text-foreground truncate">{result.title}</p>
+                                </div>
+                                <div className="text-right shrink-0">
+                                  <span className="text-sm font-semibold text-primary">{result.percentage}%</span>
+                                </div>
+                              </motion.div>
+                            );
+                          })}
                         </motion.div>
 
                         <motion.div 
                           className="flex gap-3 justify-center"
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
-                          transition={{ delay: 0.6 }}
+                          transition={{ delay: 0.8 }}
                         >
                           <Button variant="outline" onClick={resetQuiz} className="gap-2">
                             <RotateCcw className="w-4 h-4" />
